@@ -1,0 +1,1 @@
+This wiki is primarily intended for development documentation. This is an internal project that PeacefulCraft does not currently plan to offer extensive public support for.
