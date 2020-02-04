@@ -20,6 +20,12 @@ super("My Sword Skill", level, tier, lore, Material.FLINT);
 Unfortunately Java requires that any calls to `super()` must be the first line of any constructor. This can be an issue for instantiating things like item lore which may vary depending on item level and require use of an if statement. All values passed in `super()` can be later modified through setters so if there are any values that fall into this case, just set them to null and call the appropriate setter afterwards.
 8. Implement `registerSkill(SCOPlayer s)`. This method should register all related SwordSkills to the provided Player's SowrdSkillManager.
 
+## Registering a SwordSkill
+All SwordSkills need to be registered with the `SwordSkillRegistry`, similar to how commands and event listeners need registered with Spigot. Go to `SwordSkillRegistry` in `net.peacefulcraft.sco.storage` and add a `registerSwordSkill()` call. The first argument is the `SkillIdentifier` for a given variant of that skill. The second argument is whether the skill is enabled or not.
+```Java
+this.registerSwordSkill(new SwordSkillProvider(level, ItemTier.x).getId(), true)
+```
+
 ## SwordSkillComboType
 | ComboType | Descrption |
 |-----------|------------|
