@@ -56,6 +56,11 @@ Options:
     'Haste-3'
 ```
 
+## Villager Options:
+Following are options that are villager specific.
+
+**VillagerType** [type values]: The type of villager. Default nitwit.
+
 ## Undead Options:
 Following are options for undead monsters. I.e. Zombie variants, skeleton.
 
