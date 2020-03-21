@@ -1,4 +1,4 @@
-# DropT able
+# Drop Table
 These are custom loot tables stored in `/plugins/SwordCraftOnline/DropTables/` in `.yml`. Currently supporting drops for custom items, swordskills, experience, and vanilla items. This is a support system for the Mythic Mob class to replace the vanilla loot system in SCO.
 
 ## Creation of a DropTable.yml:
