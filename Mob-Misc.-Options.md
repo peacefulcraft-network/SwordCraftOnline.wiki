@@ -22,7 +22,7 @@ Equipment:
 ```
 
 ## Drops Options:
-Drops are read in from the mobs respective droptable in the `/DropTables/` folder. The mobs internal name should match the name of their droptable. Failure to match results in no drops equipping to the mythic mob.
+Drops are read in from the mobs respective droptable in the `/DropTables/` folder. The mobs internal name should match the name of their droptable. Failure to match results in no drops equipping to the mythic mob. Can be left empty to signify mob dropping nothing.
 ```YAML
 Drops:
   '[Internal Name]`
