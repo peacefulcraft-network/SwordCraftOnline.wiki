@@ -11,5 +11,3 @@ SkeletonKing:
    DisplayName: 'SkeletonKing'
 ```
 Shown above is the bare minimum for a mythic mob instance.
-
-## Other controllable variables
