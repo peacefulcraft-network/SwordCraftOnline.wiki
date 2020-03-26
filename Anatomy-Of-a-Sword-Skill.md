@@ -7,11 +7,11 @@ SwordSkills are abilities that Entities can posses. When equipped, these abiliti
 ## Creating a Sword Skill
 An example item is implemented at the bottom of the page so if the numbered steps are unclear, reference the example.
 
-1. Create a new class in `net.peacefulcraft.sco.swordskills` and with the name of the skill being created. Extend the super class `SwordSkill`. Call `SwordSkill's` constructor with `super(SCOPlayer s, long cooldown (ms), SkillProvider p)`. The skill provider should be the SkillProvider for this SwordSkill (step 6 if it doesn't exist yet). To setup combo tracking, use `setupComboTracking( SwordSkillComboType comboType, double activationThreshold )`. See below for more details on how combo tracking works.
-2. Implement the `skillSignature(Event ev)` method. This method should return true if the passed event is something that the skill needs to trigger on. IE, player is holding a wooden sword. This should not contain combo logic or cooldown logic - that is handled elsewhere. If this method returns false, the skill will not execute.
-3. Implement the `canUseSkill()` method. This is the final check before the skill logic is executed. Any final checks and accumulation thresholds should be done here. If this method is being called, then the skill is not on cooldown and the combo threshold has been met. Many skills may not need this step and can just return true.
+1. Create a new class in `net.peacefulcraft.sco.swordskills` and with the name of the skill being created. Extend the super class `SwordSkill`. Call `SwordSkill's` constructor with `super(SCOPlayer s, long cooldown (ms), SkillProvider p)`. The skill provider should be the `SkillProvider` for this SwordSkill (step 6 if it doesn't exist yet). Use `this.listenFor()` to notify the `SwordSkillManager` which `Event`s should be forwarded to this Sword Skill. Instantiate and `useModule()` and necessary modules. (See below for an example implementation).
+2. Implement the `skillSignature(Event ev)` method. This method should return true if the passed event is something that the skill needs to trigger on. IE, player is holding a wooden sword.
+3. Implement the `skillPreconditions()` method. This is the final check before the skill logic is executed. This is intended for any player-activation related checks - IE: if the player needs to have a certain amount of health or be within a certain radius of something. Many skills may not need this step and can just return true.
 4. Implement the `triggerSkill(Event ev)` method. This is where skill logic is actually implemented. Any sort of buffs, tasks, or changes to events (IE; damage increases), happen here.
-5. Implement the `markSkillused()` method. This method is called after the SwordSkill has finished executing and can be used for things like exhaustion effects.
+5. Implement the `skillUsed()` method. This method is called after the SwordSkill has finished executing and can be used for things like exhaustion effects.
 6. Create a new class in `net.peacefulcraft.sco.items` that follows the [SkillName]Item naming convention and have it it extend SkillProvider from `net.peacefulcraft.sco.swordskills`.
 7. Call the SkillProvider constructor from the new item's constructor. Usually that looks like this.
 ```Java
@@ -45,15 +45,12 @@ this.registerSwordSkill(new SwordSkillProvider(level, ItemTier.x).getId(), true)
 public class CriticalStrikeItem extends SkillProvider{
 
 	public CriticalStrikeItem(int level, ItemTier tier) {
-		super("Critical Strike", level, tier, null, Material.FLINT);
+	    super("Critical Strike", level, tier, null, Material.FLINT);
 	}
 
 	@Override
 	public void registerSkill(SCOPlayer s) {
-		CriticalStrikeSkill cs = new CriticalStrikeSkill(s, 5000, (SkillProvider) this, 3, 4);
-		s.getSwordSkillManager().registerSkill(SwordSkillType.ENTITY_DAMAGE_ENTITY, cs);
-		
-		// add variance based on item tier and/or level
+            new CriticalStrikeSkill(c, this.cooldown, (SkillProvider) this, 3, this.damage);
 	}
 
 }
@@ -62,13 +59,19 @@ public class CriticalStrikeItem extends SkillProvider{
 ```Java
 public class CriticalStrikeSkill extends SwordSkill{
 	
+	private long delay;
 	private double damageToDeal;
-	
-	public CriticalStrikeSkill(SCOPlayer s, long delay, SkillProvider provider, int hitsToTrigger, double damageToDeal) {
-		super(s, delay, provider);
-		setupComboTracking(SwordSkillComboType.CONSECUTIVE_HITS_WITHOUT_TAKING_DAMAGE, hitsToTrigger);
-		
+	private double hitsToTrigger;
+
+	public CriticalStrikeSkill(SwordSkillCaster c, long delay, SkillProvider provider, int hitsToTrigger, double damageToDeal) {
+		super(c, provider);
+		this.delay = delay;
+		this.hitsToTrigger = hitsToTrigger;
 		this.damageToDeal = damageToDeal;
+
+		this.listenFor(SwordSkillType.ENTITY_DAMAGE_ENTITY_GIVE);
+		this.useModule(new TimedCooldown(delay));
+		this.useModule(new BasicCombo(this, SwordSkillComboType.CONSECUTIVE_HITS_WITHOUT_TAKING_DAMAGE, hitsToTrigger));
 	}
 
 	@Override
@@ -79,20 +82,26 @@ public class CriticalStrikeSkill extends SwordSkill{
 	}
 
 	@Override
-	public void triggerSkill(Event ev) {
-		EntityDamageByEntityEvent ede = (EntityDamageByEntityEvent) ev;
-		ede.setDamage( ede.getDamage() + damageToDeal);
-	}
-
-	@Override
-	public boolean canUseSkill() {
+	public boolean skillPreconditions(Event ev) {
 		// No extra checks required
 		return true;
 	}
+	
+	@Override
+	public void triggerSkill(Event ev) {
+		EntityDamageByEntityEvent ede = (EntityDamageByEntityEvent) ev;
+		ede.setDamage( ede.getFinalDamage() + damageToDeal);
+		((Player) ede.getDamager()).sendMessage("Critial Hit!");
+	}
 
 	@Override
-	public void markSkillUsed() {
+	public void skillUsed() {
 		// No cleanup steps required		
+	}
+
+	@Override
+	public void unregisterSkill() {
+		// No player data changes. No unregister.
 	}
 }
 ```
