@@ -48,6 +48,8 @@ StrongZombie:
 
 **PreventItemPickup** [true/false]: Determines if mob can pickup items. Default false.
 
+**HealthBar** [true/false]: Determines if mob has displayed health bar. Default true.
+
 **PotionEffects** [String `PotionEffect-Integer`]: Holds list of potion effects placed on mob at spawn. String is [PotionEffect value]-[Integer of level]. Can be written in format:
 ```YAML
 Options:
