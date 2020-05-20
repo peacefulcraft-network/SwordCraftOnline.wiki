@@ -21,8 +21,8 @@ Filling out our Drop Table we have:
 ```YAML
 SkeletonKingDrops:
   Drops:
-  - GOLD_NUGGET 32-64 1.0
-  - CriticalStrike-2-UNCOMMON 1 0.5
+  - GOLD_NUGGET 32-64 1.0 false
+  - CriticalStrike-2-UNCOMMON 1 0.5 true
   - Experience 100
 ```
 
@@ -37,8 +37,8 @@ Adding to our Drop Table we have:
 ```YAML
 SkeletonKingDrops:
   Drops:
-  - GOLD_NUGGET 32-64 1.0
-  - CriticalStrike-2-UNCOMMON 1 0.5
+  - GOLD_NUGGET 32-64 1.0 false
+  - CriticalStrike-2-UNCOMMON 1 0.5 true
   - Experience 100
   MinItems: 1
   MaxItems: 4
