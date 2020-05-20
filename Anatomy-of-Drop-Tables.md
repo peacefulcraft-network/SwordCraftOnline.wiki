@@ -7,13 +7,15 @@ A Drop Table name in `/DropTables/` needs to match the MythicMob internal name t
 SkeletonKingDrops:
   Drops:
 ```
-The first aspect we pay attention to is `Drops:`. This stores the items and experience being dropped on mob death. These are stored in string format `'[Material/SwordSkill/Experience] [Amount] [Weight]'`. 
+The first aspect we pay attention to is `Drops:`. This stores the items and experience being dropped on mob death. These are stored in string format `'[Material/SwordSkill/Experience] [Amount] [Weight] [isOnce]'`. 
 
 The first segment of the string is what is being dropped. This can be a valid Material (i.e. DIAMOND, IRON_INGOT), a Sword Skill (i.e. CriticalStrike-2-UNCOMMON), or Experience. 
 
 The second segment stores the amount of the item being dropped. This can be a single number `20` or a range `20-32`. If given a range the amount dropped will randomly be selected from that range. 
 
-The last segment stores the weight. This is a double from 0.0-1.0. The closer this number is to 1.0 the more likely it is to drop.
+The third segment stores the weight. This is a double from 0.0-1.0. The closer this number is to 1.0 the more likely it is to drop.
+
+The last segment is a boolean which determines if the drop can be dropped more than once per droptable generation. If set to false it will be possible to gain multiples of a given drop. Recommended set to true on rarer drops to maintain rarity.
 
 Filling out our Drop Table we have:
 ```YAML
