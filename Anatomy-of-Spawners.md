@@ -40,3 +40,5 @@ SkeletonKingFast:
 **Cooldown** [Integer]: Determines the cooldown of a spawner in seconds. Defaulted to 7.
 
 **NearbyBounds** [Integer]: Determines how many mobs of similar type can be nearby. I.e. greater than 4 deactivates spawner. Defaulted to 4.
+
+**AllowNightwave* [true/false]: Determines if spawner can be converted to nightwave difficulty during event. Effects mob spawn rate, mob level, etc. Defaulted to true.
