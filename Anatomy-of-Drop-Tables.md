@@ -43,3 +43,21 @@ SkeletonKingDrops:
   MinItems: 1
   MaxItems: 4
 ```
+
+## Nightwave Event:
+The section `Nightwave:` contains a list of items similarly formatted as the `Drops:` section. Except these items are only dropped during a Nightwave event on the server. If left empty then no extra items will be dropped. This list is reserved for extremely rare drops. 
+
+In addition, an extra attribute of `NightwaveChance:` is added. This is an int which determines the odds of a Nightwave drop being injected into the lootbag. I.e. `1/NightwaveChance`. 
+
+```YAML
+SkeletonKingDrops:
+  Drops:
+  - GOLD_NUGGET 32-64 1.0 false
+  - CriticalStrike-2-UNCOMMON 1 0.5 true
+  - Experience 100
+  MinItems: 1
+  MaxItems: 4
+  Nightwave:
+  - DIAMOND 1 0.2 true
+  NightwaveChance: 80
+```
