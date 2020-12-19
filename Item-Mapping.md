@@ -1,0 +1,7 @@
+Item mapping refers to the process by which custom SCO items are translated from in game items which exist in containers to their SCO counter parts which may have custom data or related to sword skills.
+
+***
+
+- [ItemIdentifier](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/items/ItemIdentifier.java) is the interface which contains the most basic properties of an SCO item; name and [`ItemTier`](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/items/ItemTier.java).
+- [CustomDataHolder](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/items/CustomDataHolder.java) is the interface for items that have custom NBT data. The most common custom NBT flag on SCO items is the 'level' attribute which most sword skills contain.
+- [SwordSkillProvider](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SwordSkillProvider.java) is the interface for all sword skills. It extends `ItemIdentifier` and `CustomDataHolder` and adds several other sword skill specific item properties. This interface also provides headers for the methods needed to translate between items and sword skills.
