@@ -6,7 +6,7 @@
 
 ***
 ## Event Routing
-Whenever an SCOInventory.openInventory()` method is called, the event routing system is notified of the new inventory view and will dispatch events to the appropriate methods within the inventory implementation. If the player closes the inventory or `SCOInventory.closeInventory()` is invoked, the inventory will be automatically unregistered and stop receiving events. When an event is 'dispatched' to the inventory, some of the following functions will be called based on what happened;
+Whenever an `SCOInventory.openInventory()` method is called, the event routing system is notified of the new inventory view and will dispatch events to the appropriate methods within the inventory implementation. If the player closes the inventory or `SCOInventory.closeInventory()` is invoked, the inventory will be automatically unregistered and stop receiving events. When an event is 'dispatched' to the inventory, some of the following functions will be called based on what happened;
 
 - **`onClickThisInventory()`** is called when an `InventoryClickEvent` is fired and this inventory instance was the inventory being clicked on.
 - **`onClickThatInventory()`** is called when an `InventoryClickEvent` is fired and this inventory instance was open, but not the inventory being clicked on. For example, if the player has their SwordSkillInventory open and clicks on a slot in the SwordSkillInventory, `SwordSkillInventory.onClickThisInventnory()` and `PlayerInventory.onClickThatInventory()` are called because the SwordSkillInventory actually received the click, but the PlayerInventory may still need to react based on that click.
