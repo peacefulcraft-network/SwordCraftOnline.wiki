@@ -3,3 +3,14 @@
 - [`SwordSkillInventory`](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/inventories/SwordSkillInventory.java) is for persistent sword skill inventories. The class handles inventory i/o and contains the necessary interfaces for resolving `SwordSkills` from their mapped items.
 - [`EphemeralSwordSkillInventory`](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/inventories/EphemeralSwordSkillInventory.java) is the same as a `SwordSkillInventory` minus the i/o. These inventories are meant for NPCs whom have their inventories loaded from a config file or otherwise programmatically manipulated. Once an `EphemeralSwordSkillInventory` object is garbage collected, it's contents are forgotten.
 - [`PlayerInventory`](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/inventories/PlayerInventory.java) is wrapper for the `Player`'s inventory. It loads / saves to the database on transaction.
+
+***
+## Event Routing
+Whenever an SCOInventory.openInventory()` method is called, the event routing system is notified of the new inventory view and will dispatch events to the appropriate methods within the inventory implementation. If the player closes the inventory or `SCOInventory.closeInventory()` is invoked, the inventory will be automatically unregistered and stop receiving events. When an event is 'dispatched' to the inventory, some of the following functions will be called based on what happened;
+
+- **`onClickThisInventory()`** is called when an `InventoryClickEvent` is fired and this inventory instance was the inventory being clicked on.
+- **`onClickThatInventory()`** is called when an `InventoryClickEvent` is fired and this inventory instance was open, but not the inventory being clicked on. For example, if the player has their SwordSkillInventory open and clicks on a slot in the SwordSkillInventory, `SwordSkillInventory.onClickThisInventnory()` and `PlayerInventory.onClickThatInventory()` are called because the SwordSkillInventory actually received the click, but the PlayerInventory may still need to react based on that click.
+- **`onThisInventoryDrag()`** is called when an `InventoryDragEvent` is fired and this inventory instance was the inventory in which the items were dragged.
+- **`onThatInventoryDrag()`** is called when an `InventoryDragEvent` is fired and this inventory instance was open as part of the `InventoryView`, but not the actual recipient of the event.
+
+For each inventory event, 1 or 2 triggers may be fired. It is possible for an `InventoryEvent` to involve 1 or two inventories. However, the PlayerInventory will always be involved - either as the only open inventory, or as the bottom part of the inventory view.
