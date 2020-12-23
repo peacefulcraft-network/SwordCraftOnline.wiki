@@ -3,12 +3,13 @@ For details on the architecture of Item Mapping system, see [this artcile](https
 ***
 1. Create a new class in `net.peacefulcraft.sco.items` called `[YourItemName]Item`. If the class name does not end with `Item`, it will not work with [`ItemIdentifier`]().
 2. Add a constructor that takes an `ItemTier tier` as the first argument and an `Integer quantity` as the second argument. Additional constructors are allowed, but ItemIdentifier will always use this constructor. If it is not there, item generation will not work. For manipulating custom properties on generated items, see `CustomDataHolder.parseCustomItemData()`, or use setters after the item has been `ItemIdentifier.generateItem()`d.
-3. If the item is a normal inventory item, implement the `ItemIdentifier` interface.
-   If the item is a sword skill item, implement the `SwordSkillProvider` interface.
-   If the item is a normal inventory item, but has custom NBT flags, implement the `ItemIdentifier` interface and the `CustomDataHolder` interface.
+3. - If the item is a normal inventory item, implement the `ItemIdentifier` interface.\
+   - else if the item is a sword skill item, implement the `SwordSkillProvider` interface.\
+   - else the item is a normal inventory item, but has custom NBT flags, implement the `ItemIdentifier` interface and the `CustomDataHolder` interface.\
+   - If the item has temporary values or effects that do not need to be saved passed the item being deleted, implement the `EphemeralAttributeHolder` interface.
 4. Example implementation with explanations of how the data/methods are used below;
 ```java
-public class ExampleItem implements ItemIdentifier, CustomDataHolder {
+public class ExampleItem implements CustomDataHolder, EphemiralAttributeHolder, ItemIdentifier {
         @Override
         /** Set to ItemMeta.displayName **/
 	public String getName() { return ""; }
@@ -54,7 +55,7 @@ public class ExampleItem implements ItemIdentifier, CustomDataHolder {
 	}
 
         /**
-         * Everything below this point is for CustomDataHolder/SwordSkillProvider implementations
+         * Everything is the implementation for CustomDataHolder/SwordSkillProvider
          *
          */
 
@@ -111,5 +112,27 @@ public class ExampleItem implements ItemIdentifier, CustomDataHolder {
 		nbti.setInteger("level", data.get("level").getAsInt());
 		return nbti.getItem();
 	}
+
+        /**
+         * Everything is the implementation for CustomDataHolder/SwordSkillProvider
+         *
+         */
+         @Override
+         public ItemStack applyEphemeralAttributes(ItemStack item) {
+             /**
+              * This is the catch-all customization space for items.
+              * All properties set here are temporary and will not exist once the Inventory is garbage collected.
+              * For persistent attributes, use methods from CustomDataHolder
+              */
+             return Glow.addGlow(item);
+         }
+
+         @Override
+         public void parseEphemeralAttributes(ItemStack item) {
+             /**
+              * If the custom attributes applied mean something, they can be read off here into object properties.
+              * In this case the only thing added was a visual effect that means nothing.
+              */
+         }
 }
 ```
