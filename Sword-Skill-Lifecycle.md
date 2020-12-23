@@ -5,7 +5,7 @@
 - **[SwordSkillManager](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SwordSkillManager.java)** Handles routing events from the Bukkit event loop to the [SwordSkillCaster](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SwordSkillCaster.java)'s Sword Skills and their SwordSkillModules.
 - **[SwordSkill](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SwordSkill.java)** Abstract class that contains the Sword Skill Lifecycle logic and is the parent class to all Sword Skills.
 - **[SwordSkillModule](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/modules/SwordSkillModule.java)** Interface that contains the lifecycle hooks which can be used to interact with and interrupt a Sword Skills' exection.
-- **[SwordSkillProvider](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SkillProvider.java)** An abstract class that holds the identifying attributes of a Sword Skill. Generally this is linked to an item as Player Sword Skills are 'derived' from items which reside in their Sword Skill Inventory. These are important in the context of Player inventories and Mob configuration.
+- **[SwordSkillProvider](https://github.com/peacefulcraft-network/SwordCraftOnline/blob/master/src/net/peacefulcraft/sco/swordskills/SwordSkillProvider.java)** An interface class that holds the identifying attributes of a Sword Skill as well as how data on sword skill items is serialized for database persistence.
 
 ## Execution Flow
 **Setup**  
